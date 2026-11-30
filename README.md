@@ -39,3 +39,10 @@ input ends after the `0\r\n` with no blank line and no trailers, the parser stil
 accepts it, because the zero-size chunk is self-terminating for our purposes. If you
 need to enforce the full terminator sequence, check the returned length and the
 original input separately.
+
+## Performance
+
+The window keeps a bounded buffer, so `push` is constant time and memory does not
+grow with the length of the stream. `peak` and `trough` are linear in the window
+size, which is the trade that keeps `push` cheap.
+
